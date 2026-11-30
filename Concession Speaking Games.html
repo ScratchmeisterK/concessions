@@ -1,0 +1,236 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Concession Speaking Games</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+/* Layout: tabbed games, each a stage (left) and controls/instructions (right), stacking on phones */
+:root{--bg:#f3f6fb;--card:#fff;--fg:#14213d;--muted:#52607a;--line:#d5ddeb;--accent:#2447d6;--on:#fff;--hi:#ffd23f;--hifg:#14213d;--soft:#e6ecfb;
+--disp:'Bricolage Grotesque',system-ui,sans-serif;--body:'Atkinson Hyperlegible',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1526;--card:#17213a;--fg:#eef2fb;--muted:#a9b5d0;--line:#2c3a5c;--accent:#8aa2ff;--on:#0e1526;--soft:#222f52;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1526;--card:#17213a;--fg:#eef2fb;--muted:#a9b5d0;--line:#2c3a5c;--accent:#8aa2ff;--on:#0e1526;--soft:#222f52;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:17px/1.5 var(--body)}
+main{max-width:1080px;margin:auto;padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:16px}
+h1,h2{font-family:var(--disp);margin:0;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(1.7rem,4vw,2.5rem);font-weight:800}
+h2{font-size:1.35rem}
+p{margin:0}
+.muted{color:var(--muted)}
+button{font:700 1rem var(--body);border:2px solid var(--accent);background:transparent;color:var(--accent);border-radius:8px;padding:10px 16px;cursor:pointer}
+button.main{background:var(--accent);color:var(--on)}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+nav button{border-color:var(--line);color:var(--fg);background:var(--card)}
+nav button[aria-selected="true"]{background:var(--hi);color:var(--hifg);border-color:var(--hi)}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+summary{cursor:pointer;font-weight:700}
+.help{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:10px}
+b.k{background:var(--hi);color:var(--hifg);padding:0 4px;border-radius:3px}
+.game{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:760px){.game{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:14px;min-width:0}
+ol{margin:0;padding-left:1.25em;display:grid;gap:4px}
+.big{font:600 clamp(1.35rem,2.8vw,1.9rem)/1.35 var(--disp);min-height:3.8em}
+.tag{justify-self:start;background:var(--soft);border-radius:99px;padding:3px 12px;font-weight:700;font-size:.9rem}
+.wheelbox{position:relative;max-width:460px;width:100%;margin:auto}
+canvas{width:100%;height:auto;display:block}
+.pin{position:absolute;top:-4px;left:50%;transform:translateX(-50%);border:14px solid transparent;border-top:30px solid var(--fg);border-bottom:0}
+.facts{display:grid;gap:8px}
+.fact{border:2px dashed var(--line);border-radius:10px;padding:10px 14px}
+.secret{background:var(--soft);border-radius:10px;padding:14px;min-height:5.5em;display:grid;place-items:center;text-align:center;font-weight:700}
+#peek{touch-action:none;user-select:none;-webkit-user-select:none}
+.score{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.score div{border:2px solid var(--line);border-radius:10px;padding:10px;text-align:center}
+.score div.turn{border-color:var(--accent);background:var(--soft)}
+.score strong{font:800 2.4rem var(--disp);display:block;font-variant-numeric:tabular-nums}
+.clock{font:800 3.6rem var(--disp);text-align:center;font-variant-numeric:tabular-nums}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.opt{border:2px solid var(--line);border-radius:10px;padding:12px;display:grid;gap:6px;align-content:start}
+.opt h3{margin:0;font:800 1.15rem var(--disp)}
+.opt ul{margin:0;padding-left:1.1em}
+</style>
+
+<main>
+<header>
+<h1>Yes, it's true… but!</h1>
+<p class="muted">Speaking games with <b>although</b> and <b>even though</b>. Work in pairs or small groups.</p>
+</header>
+
+<details>
+<summary>Language help</summary>
+<div class="help">
+<p><b class="k">Although</b> it's expensive, I love travelling.<br><span class="muted">Concession first: use a comma. Travelling wins.</span></p>
+<p>I love travelling <b class="k">even though</b> it's expensive.<br><span class="muted">Concession second: usually no comma.</span></p>
+<p><span class="muted">Listener replies:</span><br>"So the more important point for you is…"<br>"Really? Why do you think so?"</p>
+<p><span class="muted">Common mistake:</span><br>Don't add <i>but</i>. <s>Although it's late, but I'm awake.</s></p>
+</div>
+</details>
+
+<nav class="row" role="tablist" aria-label="Games">
+<button role="tab" data-t="g1" aria-selected="true">1. Spin and Say</button>
+<button role="tab" data-t="g2" aria-selected="false">2. Secret Opinion</button>
+<button role="tab" data-t="g3" aria-selected="false">3. Concession Tennis</button>
+<button role="tab" data-t="g4" aria-selected="false">4. Group Decision</button>
+</nav>
+
+<section id="g1" class="game">
+<div class="panel">
+<div class="wheelbox"><canvas id="wheel" width="800" height="800" aria-label="Topic wheel"></canvas><div class="pin"></div></div>
+<button class="main" id="spin">Spin the wheel</button>
+</div>
+<div class="panel">
+<span class="tag" id="topic">Ready?</span>
+<p class="big" id="prompt" aria-live="polite">Spin the wheel to get a sentence to finish.</p>
+<div class="row"><button id="another" disabled>Another prompt, same topic</button></div>
+<ol>
+<li><b>Speaker:</b> say the whole sentence with your own ending.</li>
+<li><b>Listener:</b> say which idea is more important to the speaker.</li>
+<li><b>Listener:</b> ask one follow-up question. Speaker answers.</li>
+<li>Swap roles and spin again.</li>
+</ol>
+</div>
+</section>
+
+<section id="g2" class="game" hidden>
+<div class="panel">
+<span class="tag" id="sTopic"></span>
+<h2 id="sQ"></h2>
+<div class="facts"><div class="fact" id="sPro"></div><div class="fact" id="sCon"></div></div>
+<div class="secret" id="secret" aria-live="polite">Your opinion is hidden.</div>
+<div class="row"><button class="main" id="peek">Hold to see your opinion</button><button id="reveal">Reveal answer</button><button id="sNext">New card</button></div>
+</div>
+<div class="panel">
+<h2>Can your partner guess what you think?</h2>
+<ol>
+<li><b>Listener:</b> look away.</li>
+<li><b>Speaker:</b> hold the button to see your secret opinion.</li>
+<li>Join the two facts with <i>although</i> or <i>even though</i>. Put your side in the main clause. Don't say "yes" or "no".</li>
+<li><b>Listener:</b> guess YES or NO, then ask "Why?"</li>
+<li>Reveal the answer. One point for a correct guess. Swap.</li>
+</ol>
+<p class="muted">Challenge: say it again with the clauses in the other order, keeping the same opinion.</p>
+</div>
+</section>
+
+<section id="g3" class="game" hidden>
+<div class="panel">
+<span class="tag" id="server"></span>
+<p class="big" id="claim" aria-live="polite"></p>
+<div class="clock" id="clock">15</div>
+<div class="row"><button class="main" id="go">Start clock</button><button id="hit">Good return</button><button id="miss">Missed point</button><button id="newClaim">New opinion</button></div>
+</div>
+<div class="panel">
+<div class="score"><div id="pa" class="turn">Player A<strong id="sa">0</strong></div><div id="pb">Player B<strong id="sb">0</strong></div></div>
+<ol>
+<li>The server reads the opinion aloud. Press <b>Start clock</b>.</li>
+<li>The other player has 15 seconds to disagree: "Although that's true for some people, …"</li>
+<li>Take turns replying to each other, always starting with a concession.</li>
+<li>Press <b>Good return</b> to pass the turn. If someone runs out of ideas or time, press <b>Missed point</b> and the other player scores.</li>
+</ol>
+<div class="row"><button id="reset">Reset scores</button></div>
+</div>
+</section>
+
+<section id="g4" class="game" hidden>
+<div class="panel">
+<span class="tag">Groups of 3 or 4</span>
+<h2 id="dQ"></h2>
+<div class="opts" id="opts"></div>
+<div class="row"><button class="main" id="dNext">New situation</button></div>
+</div>
+<div class="panel">
+<h2>Agree on one option</h2>
+<ol>
+<li>Each person chooses a different favourite.</li>
+<li>Discuss. Before you disagree, concede a point: "Even though the beach is relaxing, …"</li>
+<li>Add your own advantages and problems.</li>
+<li>Agree on one choice within 5 minutes.</li>
+<li>Report to the class: "We chose ___ although ___."</li>
+</ol>
+</div>
+</section>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const tabs=[...document.querySelectorAll('[role=tab]')];
+tabs.forEach(t=>t.onclick=()=>{tabs.forEach(x=>{x.setAttribute('aria-selected',x===t);$(x.dataset.t).hidden=x!==t});stop()});
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const deck=list=>{let q=[],last;return()=>{if(!q.length){q=shuffle([...list]);if(q.length>1&&q[q.length-1]===last)q.reverse()}return last=q.pop()}};
+
+const topics={
+Travel:["Although flying is fast, …","I'd love to visit … even though …","Even though travelling alone can be scary, …","Camping is fun although …"],
+Food:["Even though fast food is cheap, …","I often eat … although …","Although cooking takes time, …","Street food is popular even though …"],
+Tech:["Although smartphones are useful, …","I still use … even though …","Even though AI can answer questions quickly, …","Online shopping is easy although …"],
+Study:["Even though English spelling is difficult, …","Online classes are convenient although …","Although exams are stressful, …","I enjoy studying … even though …"],
+Work:["Although working from home is comfortable, …","I'd take a job with a low salary even though …","Even though being a doctor is respected, …","Many people love their jobs although …"],
+Health:["Even though I know exercise is good for me, …","I sometimes stay up late although …","Although healthy food can be expensive, …","Many people don't sleep enough even though …"],
+City:["Although big cities are exciting, …","I like my hometown even though …","Even though public transport is cheaper than driving, …","Living near the city centre is great although …"],
+Nature:["Even though recycling takes extra effort, …","Many people still drive everywhere although …","Although electric cars are cleaner, …","I use plastic bags sometimes even though …"],
+Pets:["Although dogs need a lot of attention, …","Some people keep cats even though …","Even though a pet can be expensive, …","Zoos are popular although …"],
+Sport:["Even though our team often loses, …","Some people love extreme sports although …","Although I'm not very good at …, …","Professional athletes are paid a lot even though …"]};
+const names=Object.keys(topics);
+const picks=Object.fromEntries(names.map(n=>[n,deck(topics[n])]));
+const cols=['#2447d6','#ffd23f','#0f8a6d','#f4f6fb','#b8336a'];
+const ink=['#fff','#14213d','#fff','#14213d','#fff'];
+const cv=$('wheel'),c=cv.getContext('2d'),step=Math.PI*2/names.length;
+let angle=-Math.PI/2-step/2,spinning=false,current;
+function draw(){c.clearRect(0,0,800,800);c.save();c.translate(400,400);c.rotate(angle);
+names.forEach((n,i)=>{c.beginPath();c.moveTo(0,0);c.arc(0,0,390,i*step,(i+1)*step);c.fillStyle=cols[i%5];c.fill();c.strokeStyle='#14213d';c.lineWidth=3;c.stroke();
+c.save();c.rotate((i+.5)*step);c.fillStyle=ink[i%5];c.font="800 44px 'Bricolage Grotesque',sans-serif";c.textAlign='right';c.textBaseline='middle';c.fillText(n,362,0);c.restore()});
+c.beginPath();c.arc(0,0,70,0,7);c.fillStyle='#14213d';c.fill();c.restore()}
+draw();document.fonts&&document.fonts.ready.then(draw);
+function show(n){current=n;$('topic').textContent=n;$('prompt').textContent=picks[n]()}
+$('spin').onclick=()=>{if(spinning)return;spinning=true;$('spin').disabled=$('another').disabled=true;$('topic').textContent='Spinning…';$('prompt').textContent='…';
+const from=angle,dist=Math.PI*2*5+Math.random()*Math.PI*2,dur=matchMedia('(prefers-reduced-motion:reduce)').matches?1:3800;let t0;
+requestAnimationFrame(function f(t){t0??=t;const p=Math.min((t-t0)/dur,1);angle=from+dist*(1-Math.pow(1-p,3));draw();
+if(p<1)return requestAnimationFrame(f);const tau=Math.PI*2,a=((-Math.PI/2-angle)%tau+tau)%tau;show(names[Math.floor(a/step)]);spinning=false;$('spin').disabled=$('another').disabled=false})};
+$('another').onclick=()=>show(current);
+
+const secrets=deck([
+["Home life","Is it a good idea to share a house?","Sharing a house saves money.","Housemates can be noisy and messy."],
+["Transport","Would you ride a bike to class?","Cycling is good exercise.","Riding in traffic can be dangerous."],
+["Food","Is a vegetarian diet a good choice?","Vegetables are healthy.","Some people really miss eating meat."],
+["Money","Is it better to pay by card than cash?","Cards are quick and convenient.","It's easy to spend too much."],
+["Free time","Would you join a gym?","A gym has great equipment.","The membership costs a lot."],
+["Study","Is studying in a group helpful?","Classmates can explain difficult things.","People often chat about other topics."],
+["Travel","Would you take a long bus trip to save money?","The bus is much cheaper than a plane.","The trip takes many hours."],
+["Pets","Should students have pets?","Pets help people feel less lonely.","Pets need time and care."],
+["Shopping","Is buying second-hand clothes a good idea?","Second-hand clothes are cheap.","It can take a long time to find your size."],
+["Work","Would you work night shifts?","Night shifts often pay more.","It's hard to sleep during the day."]]);
+let yes;
+const hidden='Your opinion is hidden.';
+function card(){const[t,q,p,n]=secrets();$('sTopic').textContent=t;$('sQ').textContent=q;$('sPro').textContent=p;$('sCon').textContent=n;yes=Math.random()<.5;$('secret').textContent=hidden}
+const opinion=()=>yes?'Your opinion: YES':'Your opinion: NO';
+const pk=$('peek'),on=()=>$('secret').textContent=opinion(),off=()=>$('secret').textContent=hidden;
+pk.onpointerdown=on;['pointerup','pointerleave','pointercancel','blur'].forEach(e=>pk.addEventListener(e,off));
+pk.onkeydown=e=>{if(e.key===' '||e.key==='Enter')on()};pk.onkeyup=off;pk.oncontextmenu=e=>e.preventDefault();
+$('reveal').onclick=()=>$('secret').textContent='The speaker thinks: '+(yes?'YES':'NO');
+$('sNext').onclick=card;card();
+
+const claims=deck(["Summer is the best season.","Everyone should learn to cook.","Living in the countryside is better than living in a city.","Homework should be banned.","Dogs are better pets than cats.","Cars should not be allowed in city centres.","Reading a book is better than watching the movie.","Students should have a part-time job.","Breakfast is the most important meal.","Holidays at home are better than holidays overseas.","School uniforms are a good idea.","A four-day work week is best for everyone."]);
+let score=[0,0],turn=0,timer;
+function stop(){clearInterval(timer);timer=null}
+function start(){stop();let end=Date.now()+15000;$('clock').textContent=15;timer=setInterval(()=>{const s=Math.max(0,Math.ceil((end-Date.now())/1000));$('clock').textContent=s||"Time!";if(!s)stop()},200)}
+function paint(){$('sa').textContent=score[0];$('sb').textContent=score[1];$('pa').classList.toggle('turn',turn===0);$('pb').classList.toggle('turn',turn===1)}
+let serve=0;
+function rally(){stop();$('claim').textContent=claims();$('clock').textContent=15;turn=1-serve;$('server').textContent='Player '+'AB'[serve]+' serves';paint()}
+$('go').onclick=start;
+$('newClaim').onclick=rally;
+$('hit').onclick=()=>{turn=1-turn;paint();start()};
+$('miss').onclick=()=>{score[1-turn]++;serve=1-serve;rally()};
+$('reset').onclick=()=>{score=[0,0];serve=0;rally()};
+rally();
+
+const decisions=deck([
+["Your class has one free day. Where will you go?",[["Beach","Relaxing and free","Strong sun, crowded"],["Mountain hike","Beautiful views","Tiring, long trip"],["Museum","Interesting, indoors","Tickets cost money"]]],
+["Your group wants to raise money for charity. What will you organise?",[["Food stall","Popular with students","Lots of preparation"],["Fun run","Healthy and exciting","Weather problems"],["Quiz night","Easy to run","Smaller crowd"]]],
+["A new student needs a place to live. What do you recommend?",[["Homestay","Daily English practice","House rules"],["Share house","Cheaper, new friends","Shared bathroom"],["Studio flat","Private and quiet","Very expensive"]]],
+["Your school can improve one thing. Which one?",[["Free gym","Healthier students","Takes up space"],["Café","Good place to meet","Higher prices"],["Quiet study room","Helps concentration","No talking allowed"]]],
+["You are planning an end-of-course party. What kind?",[["Picnic in the park","Cheap and relaxed","It might rain"],["Restaurant dinner","No cooking or cleaning","Costs more"],["Shared dishes in class","Food from many countries","Someone has to clean up"]]]]);
+function situation(){const[q,o]=decisions();$('dQ').textContent=q;$('opts').innerHTML=o.map(([n,g,b])=>`<div class="opt"><h3>${n}</h3><p><b>Good:</b> ${g}</p><p><b>Problem:</b> ${b}</p></div>`).join('')}
+$('dNext').onclick=situation;situation();
+</script>
+
+</body></html>
